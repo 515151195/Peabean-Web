@@ -1,0 +1,36 @@
+# 第三方色卡数据
+
+本项目的 MARD 221 屏幕参考色值取自 [HansBug/pindou-color-data](https://github.com/HansBug/pindou-color-data)。
+
+- 固定提交：`178dafbc9e77d3de556550dbd058270200129186`
+- 来源文件：`mard-221-alfonse-doudou/colors.json`
+- 原文件 SHA-256：`556a7e0098c0055bde47f78d430cc7d36cb3788c235f0238e6a610f64a46b0bf`
+- 处理：保留色号与 RGB/HEX，并添加本地来源元数据；未将其他来源混入。
+- 色卡没有提供颜色名称的条目保持空字符串，不编造名称。
+- 色值为社区整理的屏幕参考值，非实物测量，不保证与实物或不同批次一致。
+
+数据采用 MIT 许可，完整许可也随 Python 包存放在 `src/peabean/data/PALETTE_LICENSE.txt`：
+
+```text
+MIT License
+
+Copyright (c) 2026 HansBug
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this data and associated documentation files (the "Data"), to deal
+in the Data without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Data, and to permit persons to whom the Data is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Data.
+
+THE DATA IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE DATA OR THE USE OR OTHER DEALINGS IN THE
+DATA.
+```
