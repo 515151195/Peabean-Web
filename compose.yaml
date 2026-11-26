@@ -1,0 +1,103 @@
+name: peabean
+
+x-app-environment: &app-environment
+  PEABEAN_ENVIRONMENT: local
+  PEABEAN_DATABASE_URL: mysql://peabean:${MYSQL_PASSWORD:?请先运行 scripts/configure_compose.py}@mysql:3306/peabean
+  PEABEAN_DATA_DIR: /app/data
+  PEABEAN_SECRET_KEY: ${PEABEAN_SECRET_KEY:?请先生成本地 Compose 配置}
+  PEABEAN_TASK_BACKEND: arq
+  PEABEAN_REDIS_URL: redis://redis:6379/0
+  PEABEAN_MAIL_BACKEND: smtp
+  PEABEAN_SMTP_HOST: mailpit
+  PEABEAN_SMTP_PORT: 1025
+  PEABEAN_SMTP_STARTTLS: "false"
+  PEABEAN_PUBLIC_URL: http://127.0.0.1:8000
+  PEABEAN_AUTO_MIGRATE: "false"
+
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: peabean
+      MYSQL_USER: peabean
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?请先生成本地 Compose 配置}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?请先生成本地 Compose 配置}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    ports:
+      - "127.0.0.1:3307:3306"
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -u peabean -D peabean -e 'SELECT 1' >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    ports:
+      - "127.0.0.1:6380:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports:
+      - "127.0.0.1:8025:8025"
+
+  migrate:
+    build: .
+    image: peabean-backend:local
+    environment: *app-environment
+    command: ["peabean-db"]
+    volumes:
+      - app_data:/app/data
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  api:
+    build: .
+    image: peabean-backend:local
+    environment: *app-environment
+    volumes:
+      - app_data:/app/data
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  worker:
+    build: .
+    image: peabean-backend:local
+    environment: *app-environment
+    command: ["arq", "peabean.api.worker.WorkerSettings"]
+    volumes:
+      - app_data:/app/data
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+
+volumes:
+  mysql_data:
+  redis_data:
+  app_data:

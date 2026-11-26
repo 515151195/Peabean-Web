@@ -1,6 +1,26 @@
-# Peabean · 图片转拼豆图纸原型
+# Peabean · 拼豆图纸与个人作品库
 
-先完成独立 Python 算法，后续可直接接 FastAPI。当前通过命令行使用，不需要数据库、服务器或模型 API。
+## FastAPI 后端
+
+账号、邮箱验证、个人仓库、文件夹、标签、版本、回收站、分享和后台转换接口已接入。
+
+```bash
+cd /Users/a5151/peabean-web
+uv sync --locked
+uv run peabean-server
+```
+
+打开 http://127.0.0.1:8000/docs。默认本地 SQLite + 后台任务 + 文件邮件，可直接开始调接口。
+
+**注册后需要验证邮箱**：在 `data/mail/*.eml` 查看验证链接，打开并确认，再用 Swagger 的 Authorize 登录。没有默认账号或默认管理员密码。
+
+完整使用、MySQL + Redis + ARQ、Docker Compose、接口流程和数据规则见 **[后端说明](docs/BACKEND.md)**。
+
+后端按路由、服务、ORM 模型、请求结构、基础设施和后台任务分层，见 **[目录与阅读顺序](docs/ARCHITECTURE.md)**。
+
+下方保留算法 CLI 的用法。
+
+图片转换模块也可以独立通过命令行使用，不需要数据库、服务器或模型 API。
 
 ## 立即试一张图片
 
@@ -98,7 +118,7 @@ uv run peabean --help
 - 当前 Lab 匹配是 **ΔE76，不是 CIEDE2000**；目前不加入抖动。采样阶段仍是 sRGB 编码值上的 BOX/最近邻，后续可比较线性光采样等方案。
 - 结果文件和参数可复现；不同依赖版本可能影响边缘采样，安装使用 `uv.lock` 固定依赖。
 - 色卡是社区整理的屏幕参考色值，不等同于厂商实测；真实豆子以实物为准。数据来源与许可见 `THIRD_PARTY_NOTICES.md`。
-- 当前尚无网页上传、局部编辑、PDF、账户和 Agent。这些按后续项目阶段接入。
+- FastAPI 已提供上传、账户、作品库及网格保存接口；网页交互、PDF 和 Agent 后续接入。
 
 ## 代码阅读顺序
 

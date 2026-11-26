@@ -1,4 +1,16 @@
-# 第三方色卡数据
+# 第三方数据与代码
+
+## FastAPI 官方模板
+
+后端账号基础参考并改编 [fastapi/full-stack-fastapi-template](https://github.com/fastapi/full-stack-fastapi-template)。
+
+- 参考提交：`77e550a73bb49dd2967622c5ed11bf7a49603c93`。
+- 采用部分：`backend/app/core/security.py` 的 Argon2 密码哈希及 PyJWT access token 基础写法。
+- 调整：使用 Tortoise/MySQL 数据层，增加可撤销会话、刷新令牌轮换、用途隔离和单次邮箱操作令牌；业务模块自行实现。
+- 未复制该模板的 React 前端、PostgreSQL/SQLModel 数据层或完整应用。
+- MIT 完整许可随 Python 包保存于 `src/peabean/api/FASTAPI_TEMPLATE_LICENSE.txt`。
+
+## 色卡
 
 本项目的 MARD 221 屏幕参考色值取自 [HansBug/pindou-color-data](https://github.com/HansBug/pindou-color-data)。
 
